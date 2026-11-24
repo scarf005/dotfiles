@@ -60,6 +60,7 @@ skill is part of this policy: load it before the matching work.
   commands that can open a window with `env -u WAYLAND_DISPLAY -u DISPLAY`. Jobs over a minute: `long-runs`.
 - Commit validated work before the final response. Before pushing a default branch or opening or updating a PR, run an
   independent review and the real CI workflow (`github-workflow`). Prose you write: `humanizer`/`korean-humanizer`.
+  Force-push PR branches on any remote with `--force-with-lease`; hook `force_push.py` guards default branches.
 
 ## Claude Code
 
