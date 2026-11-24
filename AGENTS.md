@@ -59,8 +59,10 @@ skill is part of this policy: load it before the matching work.
 - Reported UI or visual issues: reproduce through the production path, capture before and after (`gui-capture`). Prefix
   commands that can open a window with `env -u WAYLAND_DISPLAY -u DISPLAY`. Jobs over a minute: `long-runs`.
 - Commit validated work before the final response. Before pushing a default branch or opening or updating a PR, run an
-  independent review and the real CI workflow (`github-workflow`). Prose you write: `humanizer`/`korean-humanizer`.
+  independent review and the real CI workflow (`github-workflow`).
   Force-push PR branches on any remote with `--force-with-lease`; hook `force_push.py` guards default branches.
+- Before writing any prose (README, docs, issue forms, UI and error strings, comments, commit and PR text), load
+  `humanizer`/`korean-humanizer` and follow its full process; hooks `prose_gate.py` and `commit_gate.py` enforce it.
 
 ## Claude Code
 
