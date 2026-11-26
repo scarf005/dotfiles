@@ -67,7 +67,8 @@ skill is part of this policy: load it before the matching work.
 ## Claude Code
 
 - Subagents only when asked or for parallel work (`delegation`); research and simple work to `haiku`/`sonnet` with
-  `model` set. "code review X" means review it yourself. PR text only through the `pr-writer` agent. Fable plans only.
+  `model` set. "code review X" means review it yourself. PR text only through the `pr-writer` agent,
+  on opus (no `model` override; hook `pr_writing.py`). Fable plans only.
 - Keep `.claude/context/working-notes.md` current after each commit, decision or job launch (`/checkpoint`).
 
 ### Compact instructions
