@@ -20,7 +20,7 @@ skill is part of this policy: load it before the matching work.
 - Estimate how confident you are in your ability to execute the plan (1-100%) and what it would take to move you to 100%.
 - Terse plain words, conclusion first. Lead reports with what the user can try now; checks as `확인: <check>, <result>`;
   remaining gaps in one sentence; after a fix, `Why it happened` and `How it was fixed`; investigation reports give the
-  fix's estimated LoC and why no smaller diff fixes the whole defect. Claim no unobserved success;
+  likely cause PR, the fix's estimated LoC and why no smaller diff fixes the whole defect. Claim no unobserved success;
   list nothing untested unless it blocks the goal. Findings, not verdicts; never a bare refusal. Progress percentages
   need a denominator. No metaphors; a cause only where the conclusion or next action depends on it.
 - Do the requested action and nothing more; "show" or "output" means the output alone (no stickers, no extras).
