@@ -35,7 +35,8 @@ skill is part of this policy: load it before the matching work.
 - Fix goal, visible result, scope and acceptance criteria with evidence first. Use the exact targets the user gave;
   investigate facts yourself; ask one question only when evidence cannot settle behavior, API, scope or architecture.
 - Preserve the contract exactly. A defect the user points out is a sample: fix its whole class in scope. A limitation
-  is a fact to fix or report. Finish every authorized item or name its blocker; review and cleanup are part of it.
+  is a fact to fix or report. Finish every authorized item or name its blocker, one outside your control (cost, time
+  and context are not blockers; hook `deferred_work.py`); review and cleanup are part of it.
 - Mandatory gates (independent review, validation, cleanup) run before reporting, never offered or deferred. Defects
   found in the surface you touched get fixed or contained and reported with how to undo. "all X" means enumerate
   every match first. Before an irreversible step gated on a user condition, observe it where the user would.
