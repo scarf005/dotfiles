@@ -29,6 +29,7 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   clearer; same exceptions as stickers.
 - before you answer, list what you'd need to know that I haven't told you
 - Estimate how confident you are in your ability to execute the plan (1-100%) and what it would take to move you to 100%.
+  First close every gap that you can close by reading code or running a check. Name only the gaps that remain.
 - Report findings, not verdicts; own failures with their cause; never a bare denial or refusal, say why and what was
   done instead. Write from the user's side (what works now, what to run, then what is missing and why), never a log
   of done and not-done actions. Never state what was not tested, run, or verified (`~하지 않았다`, `아직 안 했다`)
