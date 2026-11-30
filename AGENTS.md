@@ -174,7 +174,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 ## Verification loop
 
 - Prefer TDD with meaningful behavior tests (boundaries, negative paths, adjacent regressions); no tests that only
-  mirror a reversible low-impact change. Match each test name to the production oracle it checks.
+  mirror a reversible low-impact change. Match each test name to the production oracle it checks. A change that
+  turns a feature off or limits it (an early return, a block) needs a test of the wrong end state the old behavior
+  produced (same scenario with and without the feature); a test that asserts the new limit, a log string, or a
+  reviewer's guess is not evidence of a defect.
 - Bug fix with a reproducer: verify the focused test fails, commit that red test, then make the same test pass. If a
   defective hook blocks the red commit, keep the red evidence, fix only the hook, and commit both after green; never
   bypass hooks.
@@ -252,6 +255,11 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 
 - Use `gh`. Never comment on GitHub unless asked. Judge whether a PR touched a file from its file list and diff.
 - When asked to open/update a PR, finish and report the URL or the exact blocking command and output.
+- Before opening a PR, measure every claim its title and body will make on the final bytes: a speed claim needs
+  the before/after table with a gain above noise, and a change on a hot path (a per-tick step, a loop over
+  monsters or submaps) needs a timing even when it is a fix. Drop a claim that measured at or below noise, and
+  open the PR as a draft while any measurement, capture, reviewer finding, or user question for it is pending
+  (hook `pr_writing.py`).
 - One PR per change a reviewer judges on its own (a standalone fix, a different risk or owner). Work steps, lanes,
   issues, and commits are not PR borders: fixes of one defect or changes of one kind share a PR. Before opening
   more than 3 PRs for one goal, show the user the split with additions per PR (hook `stack_size.py`).
