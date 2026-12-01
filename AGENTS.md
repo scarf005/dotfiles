@@ -237,7 +237,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - Atomic conventional commits, one concern each (`build` for build systems, dependencies, packaging; `perf` for a
   change whose measured result is speed, also when it undoes a slowdown); short specific
   subject; body only for essential rationale as bullets. Keep wrapper-added trailers (`Assisted-by`); add no other
-  model attribution. Pad Markdown table columns in commit, PR and issue text so they line up raw in `git log`
+  model attribution. Work taken from another repository or fork is a port: from the first commit, link its source
+  PRs, add a `Co-authored-by` trailer per source author, and use the repository's port marker (BN: `port` scope; BN
+  hook `.git/hooks/check_port_credit.py`). Pad Markdown table columns in commit, PR and issue text so they line up raw in `git log`
   (`deno fmt --ext md -`; hook `md_table.py`).
 - Before each commit, check `git status --short` and `git diff --cached --name-status`; abort if unrelated or
   user-owned paths are staged. Verify `HEAD` before amend; recheck `git log -1` before claiming a commit.
