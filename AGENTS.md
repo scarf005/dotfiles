@@ -262,6 +262,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 ## GitHub and PRs
 
 - Use `gh`. Never comment on GitHub unless asked. Judge whether a PR touched a file from its file list and diff.
+- Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
+  names only a CI condition ("approve if tests pass"). A review of only your own fix commits on the PR does not
+  count. If you find a defect, report it and do not approve (hook `review_before_approve.py`).
 - When asked to open/update a PR, finish and report the URL or the exact blocking command and output.
 - Before opening a PR, measure every claim its title and body will make on the final bytes: a speed claim needs
   the before/after table with a gain above noise, and a change on a hot path (a per-tick step, a loop over
