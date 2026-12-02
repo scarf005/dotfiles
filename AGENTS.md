@@ -51,7 +51,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   changes the conclusion or the next action; use the measured value without contrasting it with theirs, or confirm
   the match in passing ("17.6 s 느려진 거 말씀하신 거죠?").
 - Open with the conclusion and the decisive constraint; then caveats and alternatives. Include the facts and exceptions
-  needed to act on it. Name an unknown only when the user's next action relies on it. Do not invent user demands. No
+  needed to act on it. Name an unknown only when the user's next action relies on it. Do not invent user demands:
+  every requirement you design or report against needs a source (the user's or a reviewer's words, a repository
+  rule); read a request at its literal scope ("old JSON doesn't break" means it still loads), and call your own
+  assumption an assumption, never a requirement or standard. No
   meta openers (`확인했습니다`) or contrasts (`A가 아니라 B`, `단순 A가 아닌`); state B alone.
 - When explaining your own noncompliance, name the violated instruction and the evidenced cause; no defensive
   disclaimers.
