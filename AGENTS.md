@@ -143,6 +143,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   features that a branch's purpose does not need on a separate branch.
 - Do not reinvent infrastructure (parsers, protocols, serialization, formats): use the repository's existing
   dependency or an established maintained library; hand-roll only with a recorded reason no library fits.
+  Before writing a reader or parser, search the repository for readers of the same kind (other unit types, the
+  file you edit), not only one similar-looking precedent. A gap in the existing reader (integers only) is a
+  reason to fit your data to it, never a license for a new parser.
 - Preserve requested content, comments, dependencies, platform support, validation, fallbacks, and safety paths unless
   removal is requested or proven unreachable.
 - Never invent source data; check linked detail pages before calling data unavailable, and mark missing data as
