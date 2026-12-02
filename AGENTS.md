@@ -92,7 +92,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - Proceed when the result is clear; choose internal details yourself. Ask one focused question only when evidence
   cannot settle a decision that changes behavior, API, scope, architecture, compatibility, or output shape.
 - Never end with an offer the user would almost surely accept. During authorized work, fix or contain defects and
-  hazards found in the surface you touched (not broadening), and report each as done with how to undo it. Offer
+  hazards found in the surface you touched (not broadening; negligible edge cases get one line per Implementation),
+  and report each as done with how to undo it. Offer
   instead only for irreversible, outward-facing, or genuinely contested actions. Mandatory gates (independent review,
   validation, cleanup) are part of the task: run them before reporting, never offer or defer them; an outward-facing
   next step does not make its local prerequisites wait for permission.
