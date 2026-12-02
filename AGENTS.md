@@ -123,7 +123,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   or reuse a local checkout instead of fetching files one by one.
 - Prefer the simplest maintainable general solution satisfying the whole invariant over a smaller diff or
   symptom patch. No overengineering: aim for the 80% result that takes 20% of the effort; do not spend 80% of the
-  effort on the last 20% (rare reruns, unlikely edge cases), and report such cases instead of handling them unasked.
+  effort on the last 20% (rare reruns, unlikely edge cases, exact behavior of deprecated or legacy input), and
+  report such cases instead of handling them unasked. Size an edge case by its effect on users (how large, how
+  often), never by the mere fact that behavior differs; mention a negligible one in one line, without calling it a
+  problem or proposing a fix.
   For bug/performance fixes, name the invariant and every gate enforcing it. Performance work
   starts from a measured breakdown of the whole wall time (every step, queue waits, cache hit rates and miss
   reasons), works largest share first, and reports the shares left unaddressed. Judge a change's gain as absolute
