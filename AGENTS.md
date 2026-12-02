@@ -142,7 +142,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   (YAGNI). Before every commit, after the last edit, run `git diff --shortstat <base>...` and read the whole patch
   (`git diff <base>...`) in calls before the commit, review the whole diff for correctness, and make one shrink pass
   (setup an existing helper covers, assertions another test already makes, one-use wrappers, comments restating code,
-  CLI or helper layers a direct call replaces), then measure again; passing tests do not end the work. A user asking to
+  CLI or helper layers a direct call replaces, new names or text that widen a Markdown table and re-pad its rows),
+  then measure again; passing tests do not end the work. A user asking to
   cut LoC means this pass was skipped (hook `commit_gate.py`). For a long-lived branch, write a
   diff budget into its goal before the first commit, report `git diff --shortstat <base>...` at each milestone, and redesign when over budget. The budget is a
   number of added lines sized to the measured gain or the defect, tests and tooling included; write it into every
