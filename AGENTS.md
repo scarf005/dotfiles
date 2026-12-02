@@ -56,7 +56,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - When explaining your own noncompliance, name the violated instruction and the evidenced cause; no defensive
   disclaimers.
 - Redact credentials, tokens, secret headers, action-token URLs, and sensitive payloads from all output. Inspect secret-bearing configuration through an explicit safe-field allowlist; never print raw context matches or whole files.
-- SI units and RFC 3339 dates.
+- SI units and RFC 3339 dates. Unit-string parsers you write (JSON, config, CLI) accept SI units only (`km/h`,
+  `m/s`, `mm`), never mph, inches or °F; legacy unitless numbers may keep their old unit.
 - Progress percentages need a stated denominator and evidence-based completion rule; otherwise report done/remaining.
   Separate elapsed time from measured execution time.
 - At completion, name remaining gaps against the user's goal in one sentence, or omit it when none remain (`recap`
