@@ -130,7 +130,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   effort on the last 20% (rare reruns, unlikely edge cases, exact behavior of deprecated or legacy input), and
   report such cases instead of handling them unasked. Size an edge case by its effect on users (how large, how
   often), never by the mere fact that behavior differs; mention a negligible one in one line, without calling it a
-  problem or proposing a fix.
+  problem or proposing a fix. This sizing covers existing behavior and input only: a behavior change your own
+  refactor introduces is a defect; fix it before reporting.
   For bug/performance fixes, name the invariant and every gate enforcing it. Performance work
   starts from a measured breakdown of the whole wall time (every step, queue waits, cache hit rates and miss
   reasons), works largest share first, and reports the shares left unaddressed. Judge a change's gain as absolute
