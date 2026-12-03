@@ -273,7 +273,7 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   amend. Read `git show --stat HEAD` before claiming a commit or pushing it, and push in a later call.
 - Never run `git restore`, `git checkout --`, or `git reset --hard` on tracked files the user did not name. Force-push
   PR branches on any remote with `--force-with-lease` (pinned to the expected remote SHA); on the default branch only
-  in a repository with `git config claude.forcePushDefaultBranch true` (hook `force_push.py`).
+  on a remote the user's GitHub account owns, or with `git config claude.forcePushDefaultBranch true` (`force_push.py`).
   Reverts name the commits and the reason.
 - Before publishing, squash your iterations of one concern into one commit. Never amend or squash into a commit
   another author wrote; add yours on top (hook `amend_author.py`). Before opening a PR, after each later
