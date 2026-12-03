@@ -258,7 +258,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   the final response, after the review gate below, and report the pushed range or the blocker. Unpushed commits from
   other sessions in that range do not block the push; the review covers them too.
 - Atomic conventional commits, one concern each (`build` for build systems, dependencies, packaging; `perf` for a
-  change whose measured result is speed, also when it undoes a slowdown); short specific
+  change whose measured result is game or program speed, also when it undoes a slowdown; use `ci` or `build` for
+  CI or build speed); short specific
   subject; body only for essential rationale as bullets. Keep wrapper-added trailers (`Assisted-by`); add no other
   model attribution. Work taken from another repository or fork is a port: from the first commit, link its source
   PRs, add a `Co-authored-by` trailer per source author, and use the repository's port marker (BN: `port` scope; BN
