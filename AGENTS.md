@@ -188,8 +188,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 
 ## Coding conventions
 
-- Unless the repository differs: functional style, TypeScript options objects for 3+ arguments, C++ structs,
-  single-line arrow functions, readable ternaries.
+- In every language, a function with 3 or more parameters takes one options struct (TypeScript: options object);
+  a repository rule with a higher limit does not relax this.
+- Unless the repository differs: functional style, C++ structs, single-line arrow functions, readable ternaries.
 - Rust: edition 2024 in every crate and Cargo script manifest, never 2021 (a repository on 2021 is migrated with
   `cargo fix --edition`).
 - Preact: `@preact/signals` or deepsignal; hooks only when required.
@@ -281,15 +282,18 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 ## GitHub and PRs
 
 - Use `gh`. Never comment on GitHub unless asked. Judge whether a PR touched a file from its file list and diff.
-- Every code review (PR, branch, diff; own or another author's) checks each hunk for correctness and from six more
+- Every code review (PR, branch, diff; own or another author's) checks each hunk for correctness and from seven more
   perspectives, and reports findings per perspective: reviewer readability (a reviewer can follow the change from the
   title, body, and commits alone: one concern, commits that read on their own, no unrelated reformat, rename, or
   move churn mixed in, a size the reviewer can read in one sitting), LoC (the shrink-pass items), edge cases
   (boundaries, empty and negative input, overflow, persisted or stale state), code readability (every rule of the
   repository's `AGENTS.md`/style guide and of Coding conventions here, checked rule by rule against each added or
-  changed signature and call site, e.g. the options-struct parameter limit), long-term architecture (layering,
-  duplicated paths, conventions every caller must remember, churn in widely used interfaces), testability (a test
-  per claimed behavior, required test comments).
+  changed signature and call site; run `~/.config/claude/hooks/options_struct_scan.py <diff>` and report every
+  hit as a finding), doc comments (read each new or changed doc comment as a caller who has not seen the body: it
+  says when to call the function and why, what each parameter means, the result for full, empty, and rejected
+  input, and gives an example; it never restates the signature or sends the reader into another function's body),
+  long-term architecture (layering, duplicated paths, conventions every caller must remember, churn in widely used
+  interfaces), testability (a test per claimed behavior, required test comments).
 - Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
   names only a CI condition ("approve if tests pass"). A review of only your own fix commits on the PR does not
   count. If you find a defect, report it and do not approve (hook `review_before_approve.py`).
