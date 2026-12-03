@@ -232,7 +232,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   capture it before and after, and inspect the capture at the reported and adjacent viewports. A passing unit test is
   not evidence that a reported symptom is gone.
 - Failed, skipped, and errored tests, and runs that selected zero tests, never count as passing. Call a failure pre-existing only after reproducing it on
-  the base revision. Fix failures in touched files before completion.
+  the base revision. Fix failures in touched files before completion. A flaky test you meet (it fails without
+  relation to the change) is a defect: find its cause, fix it on its own branch from the default branch, and open a
+  PR in the same task; a rerun only unblocks the current PR.
 - For CI, release, platform, build, or live-site changes, run the matching real workflow (a fork or sandbox counts) on
   the final revision, including every edit, retry, and failure path, before opening or updating a PR as ready. Naming
   an unverified path is a blocker report, not completion. Test doubles of external APIs copy response shapes from a
