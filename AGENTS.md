@@ -330,9 +330,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   spending tokens: one tracked background shell that exits only on the result
   (`gh pr checks <pr> --watch --fail-fast --interval 600`), never model-turn polling. For CI auth failures, compare
   the same step on recent PRs first.
-- Right after you open or ready a BN PR (`cataclysmbn/Cataclysm-BN`), set auto-merge on it. For a batch of
-  independent fixes, write "please rebase merge." in the body and run `gh pr merge <n> --auto --rebase`. For any
-  other PR, run `gh pr merge <n> --auto --squash` (hook `auto_merge.py`).
+- In the body of a BN PR (`cataclysmbn/Cataclysm-BN`) that batches independent fixes, one per commit, write
+  "please rebase merge.". After `gh pr create` or `gh pr ready`, hook `auto_merge.py` enables auto-merge: rebase for
+  such a PR, squash for any other. If the hook reports a failure, fix the cause and run its rerun command. Agents
+  without this hook run `gh pr merge <n> --auto --rebase|--squash` themselves while the PR still needs review.
 
 ## Writing
 
