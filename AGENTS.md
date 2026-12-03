@@ -281,13 +281,15 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 ## GitHub and PRs
 
 - Use `gh`. Never comment on GitHub unless asked. Judge whether a PR touched a file from its file list and diff.
-- Every code review (PR, branch, diff; own or another author's) checks each hunk for correctness and from five more
-  perspectives, and reports findings per perspective: LoC (the shrink-pass items), edge cases (boundaries, empty and
-  negative input, overflow, persisted or stale state), readability (every rule of the repository's
-  `AGENTS.md`/style guide and of Coding conventions here, checked rule by rule against each added or changed
-  signature and call site, e.g. the options-struct parameter limit), long-term architecture (layering, duplicated
-  paths, conventions every caller must remember, churn in widely used interfaces), testability (a test per claimed
-  behavior, required test comments).
+- Every code review (PR, branch, diff; own or another author's) checks each hunk for correctness and from six more
+  perspectives, and reports findings per perspective: reviewer readability (a reviewer can follow the change from the
+  title, body, and commits alone: one concern, commits that read on their own, no unrelated reformat, rename, or
+  move churn mixed in, a size the reviewer can read in one sitting), LoC (the shrink-pass items), edge cases
+  (boundaries, empty and negative input, overflow, persisted or stale state), code readability (every rule of the
+  repository's `AGENTS.md`/style guide and of Coding conventions here, checked rule by rule against each added or
+  changed signature and call site, e.g. the options-struct parameter limit), long-term architecture (layering,
+  duplicated paths, conventions every caller must remember, churn in widely used interfaces), testability (a test
+  per claimed behavior, required test comments).
 - Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
   names only a CI condition ("approve if tests pass"). A review of only your own fix commits on the PR does not
   count. If you find a defect, report it and do not approve (hook `review_before_approve.py`).
