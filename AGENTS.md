@@ -151,7 +151,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   number of added lines sized to the measured gain or the defect, tests and tooling included; write it into every
   lane brief and send an over-budget result back instead of accepting it. Do not commit
   generated output. Before repeating a change per screen, module, or type, try one adapter at the shared layer. Keep
-  features that a branch's purpose does not need on a separate branch.
+  features that a branch's purpose does not need on a separate branch. A test change adds no production code: build
+  fixtures and helpers in the test tree. If a test can reach the state only through production code, stop and ask.
 - Do not reinvent infrastructure (parsers, protocols, serialization, formats): use the repository's existing
   dependency or an established maintained library; hand-roll only with a recorded reason no library fits.
   Before writing a reader or parser, search the repository for readers of the same kind (other unit types, the
