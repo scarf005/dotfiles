@@ -353,6 +353,7 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   keep `a` and `the` where English needs them; define a term only when
   a newcomer to that code cannot infer it. Use easy-to-follow examples; a test comment says what
   it checks, why, and how, with the concrete input and expected result (`skips "a", reads "a" in a second reader`).
+  In a regression test comment, link the issue it reproduces, if one exists.
   When the user points to a model text (the branch's commit messages), match its structure and density.
 - Docs, issues, PRs, release notes, and skills: terse, actionable, link sources instead of copying, no process
   provenance or unmeasured statistics, no statements of absence (no test, no link, not shown, unknown) unless the
