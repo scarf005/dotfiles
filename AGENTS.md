@@ -189,8 +189,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 
 ## Coding conventions
 
-- In every language, a function with 3 or more parameters takes one options struct (TypeScript: options object);
-  a repository rule with a higher limit does not relax this.
+- In every language, a new function with 3 or more parameters takes one options struct (TypeScript: options
+  object); a repository rule with a higher limit does not relax this. Leave existing signatures as they are.
 - Unless the repository differs: functional style, C++ structs, single-line arrow functions, readable ternaries.
 - Rust: edition 2024 in every crate and Cargo script manifest, never 2021 (a repository on 2021 is migrated with
   `cargo fix --edition`).
@@ -298,9 +298,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   (boundaries, empty and negative input, overflow, persisted or stale state; exact behavior of legacy or deprecated
   input is a one-line note, never a fix item), code readability (every rule of the
   repository's `AGENTS.md`/style guide and of Coding conventions here, checked rule by rule against each added or
-  changed signature and call site; run `~/.config/claude/hooks/options_struct_scan.py <diff>` and report every
-  hit as a finding), doc comments (read each new or changed doc comment as a caller who has not seen the body: it
-  says when to call the function and why, what each parameter means, the result for full, empty, and rejected
+  changed signature and call site, the options struct rule against new functions only; run
+  `~/.config/claude/hooks/options_struct_scan.py <diff>` and report every hit as a finding), doc comments (read
+  each new or changed doc comment as a caller who has not seen the body: it says when to call the function and why,
+  what each parameter means, the result for full, empty, and rejected
   input, and gives an example; it never restates the signature or sends the reader into another function's body),
   long-term architecture (layering, duplicated paths, conventions every caller must remember, churn in widely used
   interfaces), testability (a test per claimed behavior, required test comments). This per-perspective report goes to
