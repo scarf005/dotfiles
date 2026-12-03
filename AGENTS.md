@@ -306,7 +306,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   the user. Comments posted on another author's PR carry only findings confirmed on the PR's current head: reproduced,
   or with the fix checked against the code (`#include` lines, existing sibling patterns, data). Answer intent questions
   from code and data yourself, name the concrete case each requested test covers, and drop findings that fail this
-  check.
+  check. Right before you send a PR review report or post a comment, read the PR head again
+  (`gh pr view <n> --json headRefOid,commits`). If `headRefOid` differs from the commit you reviewed, review the
+  changes since that commit and update the findings first.
 - Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
   names only a CI condition ("approve if tests pass"). A review of only your own fix commits on the PR does not
   count. If you find a defect, report it and do not approve (hook `review_before_approve.py`).
