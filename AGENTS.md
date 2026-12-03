@@ -266,7 +266,11 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   hook `.git/hooks/check_port_credit.py`). Pad Markdown table columns in commit, PR and issue text so they line up raw in `git log`
   (`deno fmt --ext md -`; hook `md_table.py`).
 - Before each commit, check `git status --short` and `git diff --cached --name-status`; abort if unrelated or
-  user-owned paths are staged. Verify `HEAD` before amend; recheck `git log -1` before claiming a commit.
+  user-owned paths are staged. Commit and amend by path (`git commit [--amend] -- <paths>`), because the user or an
+  editor can stage files after that check. `git add` a new file first, and name both paths of a rename. Git commits the
+  whole working copy of each path, so check `git diff HEAD -- <paths>` for edits that are not yours. Amend only a
+  message with `git commit --amend --only`. Finish a merge, cherry-pick, or revert without paths. Verify `HEAD` before
+  amend. Read `git show --stat HEAD` before claiming a commit or pushing it, and push in a later call.
 - Never run `git restore`, `git checkout --`, or `git reset --hard` on tracked files the user did not name. Force-push
   PR branches on any remote with `--force-with-lease` (pinned to the expected remote SHA); on the default branch only
   in a repository with `git config claude.forcePushDefaultBranch true` (hook `force_push.py`).
