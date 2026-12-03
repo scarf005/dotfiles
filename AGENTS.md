@@ -331,9 +331,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   the same step on recent PRs first.
 - In the body of a BN PR (`cataclysmbn/Cataclysm-BN`) whose commits each hold one concern that must stay separate
   on main (a batch of fixes, or a docs migration split into delete, build and link-fix commits), write "please
-  rebase merge.". After `gh pr create` or `gh pr ready`, hook `auto_merge.py` enables auto-merge: rebase for
-  such a PR, squash for any other. If the hook reports a failure, fix the cause and run its rerun command. Agents
-  without this hook run `gh pr merge <n> --auto --rebase|--squash` themselves while the PR still needs review.
+  rebase merge.". After `gh pr create` or `gh pr ready`, hook `auto_merge.py` enables rebase auto-merge for such
+  a PR only; never set squash auto-merge. If the hook reports a failure, fix the cause and run its rerun command.
+  Agents without this hook run `gh pr merge <n> --auto --rebase` themselves while such a PR still needs review.
 
 ## Writing
 
