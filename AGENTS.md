@@ -275,7 +275,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   PR branches on any remote with `--force-with-lease` (pinned to the expected remote SHA); on the default branch only
   on a remote the user's GitHub account owns, or with `git config claude.forcePushDefaultBranch true` (`force_push.py`).
   Reverts name the commits and the reason.
-- Before publishing, squash your iterations of one concern into one commit. Never amend or squash into a commit
+- Before publishing, squash your iterations of one concern into one commit. Follow-up fixes and review changes to
+  your own open PR are such iterations: fold each into the commit it fixes and force-push, never push them as new
+  commits, unless the user asks for a separate commit. Never amend or squash into a commit
   another author wrote; add yours on top (hook `amend_author.py`). Before opening a PR, after each later
   push to it, and before pushing to a default branch, run an independent correctness review of the unreviewed range
   and fix confirmed findings first.
