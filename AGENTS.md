@@ -204,9 +204,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   turns a feature off or limits it (an early return, a block) needs a test of the wrong end state the old behavior
   produced (same scenario with and without the feature); a test that asserts the new limit, a log string, or a
   reviewer's guess is not evidence of a defect.
-- Bug fix with a reproducer: verify the focused test fails, commit that red test, then make the same test pass. If a
-  defective hook blocks the red commit, keep the red evidence, fix only the hook, and commit both after green; never
-  bypass hooks.
+- Bug fix with a reproducer: run the focused test on the unfixed code and see it fail, then make the same test pass.
+  Put the test and the fix in one commit. Split them only when really needed. Never bypass hooks.
 - Iterate on the narrowest check that covers the change (one test file, one capture). Run the full suite once on the
   final formatted bytes, not after every edit; reuse a passing result when its inputs have not changed. A command that
   exits 0 with no output is complete.
