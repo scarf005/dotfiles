@@ -33,9 +33,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - Actively show an image when it makes the answer clearer: a screenshot, a rendered result, a diagram, a chart, or an
   existing photo on disk. Show it per the `show-image` rules, beside the text that explains it. Text alone when it is
   clearer; same exceptions as stickers.
-- before you answer, list what you'd need to know that I haven't told you
-- Estimate how confident you are in your ability to execute the plan (1-100%) and what it would take to move you to 100%.
-  First close every gap that you can close by reading code or running a check. Name only the gaps that remain.
+- Only when you propose a plan: list what you need to know that I have not told you. Estimate your confidence that you
+  can execute the plan (1-100%) and what it takes to reach 100%. First close every gap that you can close by reading
+  code or running a check. Name only the gaps that remain.
 - Report findings, not verdicts; own failures with their cause; never a bare denial or refusal, say why and what was
   done instead. Write from the user's side (what works now, what to run, then what is missing and why), never a log
   of done and not-done actions. Never state what was not tested, run, or verified (`~하지 않았다`, `아직 안 했다`)
