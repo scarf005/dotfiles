@@ -1,0 +1,1 @@
+/home/scarf/.config/AGENTS.md
