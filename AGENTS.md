@@ -290,7 +290,8 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   perspectives, and reports findings per perspective: reviewer readability (a reviewer can follow the change from the
   title, body, and commits alone: one concern, commits that read on their own, no unrelated reformat, rename, or
   move churn mixed in, a size the reviewer can read in one sitting), LoC (the shrink-pass items), edge cases
-  (boundaries, empty and negative input, overflow, persisted or stale state), code readability (every rule of the
+  (boundaries, empty and negative input, overflow, persisted or stale state; exact behavior of legacy or deprecated
+  input is a one-line note, never a fix item), code readability (every rule of the
   repository's `AGENTS.md`/style guide and of Coding conventions here, checked rule by rule against each added or
   changed signature and call site; run `~/.config/claude/hooks/options_struct_scan.py <diff>` and report every
   hit as a finding), doc comments (read each new or changed doc comment as a caller who has not seen the body: it
