@@ -298,7 +298,11 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   says when to call the function and why, what each parameter means, the result for full, empty, and rejected
   input, and gives an example; it never restates the signature or sends the reader into another function's body),
   long-term architecture (layering, duplicated paths, conventions every caller must remember, churn in widely used
-  interfaces), testability (a test per claimed behavior, required test comments).
+  interfaces), testability (a test per claimed behavior, required test comments). This per-perspective report goes to
+  the user. Comments posted on another author's PR carry only findings confirmed on the PR's current head: reproduced,
+  or with the fix checked against the code (`#include` lines, existing sibling patterns, data). Answer intent questions
+  from code and data yourself, name the concrete case each requested test covers, and drop findings that fail this
+  check.
 - Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
   names only a CI condition ("approve if tests pass"). A review of only your own fix commits on the PR does not
   count. If you find a defect, report it and do not approve (hook `review_before_approve.py`).
