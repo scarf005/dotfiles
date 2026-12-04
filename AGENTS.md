@@ -8,9 +8,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - Treat every applicable system, user, and repository instruction as a gate for all work. Load a skill only for its
   narrow workflow.
 - Apply corrections to the current work immediately; no "next time" or formulaic apology.
-- Every claim in any output (replies, reports, commits, comments, issues, PRs, code) must be verified or labeled
-  unverified. Never present a guess as fact, and publish only verified claims. Verified means reproduced or read
-  through the entire relevant function/definition (not first lines), with enough samples to support any claimed rate.
+- Verify every claim you can check locally before answering (reproduce, run, or read the whole relevant
+  function/definition, with enough samples for any rate). Label a claim `unverified` only when an external blocker
+  outside your control prevents checking — never cost, time, effort, or missing optional mods when a local binary,
+  save, or check can run. Never present a guess as fact, and publish only verified claims.
 - Before publishing a defect claim externally (`gh issue create`, pushing a fix to another author's PR, or posting
   defect comments on GitHub), run `falsify-claim --repo <path> "<claim>"` (independent Gemini 4 Neon falsifier) and
   publish only claims that survive (`VERDICT: VERIFIED`).
@@ -38,9 +39,12 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 
 ## Task contract
 
-- Answer questions and objections before acting. Analysis, cause investigation, explanation, and review are read-only
-  unless mutation is authorized.
-- Finish every requested authorized item before ending; name any remaining item with its external blocker.
+- Answer questions and objections in visible text first, then continue authorized work in the same turn without
+  stopping to wait for re-confirmation. A correction asking why X was skipped authorizes doing X now. Analysis,
+  cause investigation, explanation, and review are read-only (no repo edits) unless mutation is authorized; running
+  local reproducers or read-only checks is always authorized.
+- Finish every requested authorized item before ending; cost, time, and context are never blockers — name an
+  unfinished item only with an external blocker outside your control.
 - Proceed when the intent is clear; ask one focused question only when evidence cannot settle a behavioral, API, scope,
   or compatibility decision.
 - Preserve the requested contract exactly. When the user points out a defect in your own work, audit the whole scope
@@ -67,7 +71,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   focused test fail on unfixed code, then pass in the same commit.
 - Iterate on the narrowest check, then run the full suite once on final formatted bytes. Failed, skipped, errored, or
   zero-selected tests never count as passing.
-- Observable results beat exit codes: reproduce reported gameplay, UI, or visual defects through the production path.
+- Observable results beat exit codes: reproduce reported gameplay, UI, or visual defects through the production path
+  (including during cause investigations) whenever a local binary or reproducer is available; a passing unit test or
+  static code read does not prove a symptom.
 - Never open a GUI window on the live desktop: prefix commands that can launch a game or GUI app with
   `env -u WAYLAND_DISPLAY -u DISPLAY`. Load `gui-capture` when rendered frames are needed.
 - Isolate Git fixture subprocesses from inherited `GIT_*` env vars and global/user config. Stop only processes you
