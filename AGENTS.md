@@ -8,6 +8,10 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
 - Treat every applicable system, user, and repository instruction as a gate for all work, including commits and
   metadata. Load a matching skill only for its narrow workflow.
 - When corrected, apply the correction to the current work now; no "next time" or formulaic apology.
+- Every claim you make, in any output (replies, reports, commits, comments, issues, PRs, code), is verified or
+  labeled unverified; never present a guess as fact, and publish only verified claims. Verified means reproduced, or
+  read in the code: a cause names code read through the whole function, not its first lines, and a symptom with a
+  random outcome needs enough samples to show the claimed rate.
 - After a big mistake or repeated violation, fix the policy before continuing, unasked. Add a new hook only when the
   user asks or the mistake damaged user data or state (overwritten config, lost work); never for wording, judgment
   or review mistakes, and never a hook to fix another hook's gap. Edit an existing rule rather than add a
@@ -306,10 +310,9 @@ to that agent. Repository `AGENTS.md`/`CLAUDE.md` rules override these.
   input, and gives an example; it never restates the signature or sends the reader into another function's body),
   long-term architecture (layering, duplicated paths, conventions every caller must remember, churn in widely used
   interfaces), testability (a test per claimed behavior, required test comments). This per-perspective report goes to
-  the user. Comments posted on another author's PR carry only findings confirmed on the PR's current head: reproduced,
-  or with the fix checked against the code (`#include` lines, existing sibling patterns, data). Answer intent questions
-  from code and data yourself, name the concrete case each requested test covers, and drop findings that fail this
-  check. Right before you send a PR review report or post a comment, read the PR head again
+  the user. Findings follow the verified-claims rule in Policy, checked on the current head (fixes checked against
+  `#include` lines, existing sibling patterns, data). Answer intent questions from code and data yourself, name the
+  concrete case each requested test covers, and drop findings that fail this check. Right before you send a PR review report or post a comment, read the PR head again
   (`gh pr view <n> --json headRefOid,commits`). If `headRefOid` differs from the commit you reviewed, review the
   changes since that commit and update the findings first.
 - Before you approve or merge another author's PR, review the whole PR diff for correctness, also when the request
